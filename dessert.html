@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Peri-Peri | Dessert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <img src="peri-logo.webp" alt="Peri-Peri Logo" class="logo">
+    <nav>
+        <a href="index.html">Main Course</a>
+        <a href="drinks.html">Drinks</a>
+        <a href="dessert.html" class="active">Dessert</a>
+    </nav>
+</header>
+
+<div class="layout-container">
+    <main class="content-wrapper">
+        <h2 class="section-title">Filipino Desserts</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Special Halo-Halo</h3>
+                    <p class="price">₱120.00</p>
+                    <p class="desc">The ultimate summer treat with shaved ice, milk, and sweet beans!</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert1', -1)">-</button>
+                            <input type="number" id="dessert1" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert1', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Special Halo-Halo', 120, 'dessert1')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="halo-halo-5409582-step-08-18bca395e05542539cf4eb2e87fd6882.jpg" alt="Special Halo-Halo"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Leche Flan</h3>
+                    <p class="price">₱85.00</p>
+                    <p class="desc">Rich and creamy Filipino caramel custard.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert2', -1)">-</button>
+                            <input type="number" id="dessert2" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert2', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Leche Flan', 85, 'dessert2')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="letche.jpg" alt="Leche Flan"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Bibingka</h3>
+                    <p class="price">₱95.00</p>
+                    <p class="desc">Soft rice cake topped with salted egg and cheese.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert3', -1)">-</button>
+                            <input type="number" id="dessert3" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert3', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Bibingka', 95, 'dessert3')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="bb.jpg" alt="Bibingka"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Turon (3pcs)</h3>
+                    <p class="price">₱65.00</p>
+                    <p class="desc">Deep-fried banana spring rolls with a brown sugar glaze.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert4', -1)">-</button>
+                            <input type="number" id="dessert4" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert4', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Turon (3pcs)', 65, 'dessert4')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="turon.jpg" alt="Turon"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Buko Pandan</h3>
+                    <p class="price">₱75.00</p>
+                    <p class="desc">Young coconut and pandan jelly in sweet cream.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert5', -1)">-</button>
+                            <input type="number" id="dessert5" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('dessert5', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Buko Pandan', 75, 'dessert5')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="bukopandan.jpg" alt="Buko Pandan"></div>
+            </div>
+            
+        </div>
+    </main>
+
+    <aside class="cart-sidebar">
+        <h2>Your Order</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <div class="input-group">
+                <label>Senior Age (60+):</label>
+                <input type="number" id="age" placeholder="0">
+            </div>
+            <div class="summary-line">
+                <span>Total:</span>
+                <span>₱<span id="total">0.00</span></span>
+            </div>
+            <div class="summary-line discount">
+                <span>Discount:</span>
+                <span>-₱<span id="discount">0.00</span></span>
+            </div>
+            <hr>
+            <div class="summary-line final">
+                <span>Payable:</span>
+                <span class="final-amount">₱<span id="final">0.00</span></span>
+            </div>
+            <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

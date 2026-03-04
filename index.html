@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Peri-Peri | Main Course</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <img src="peri-logo.webp" alt="Peri-Peri Logo" class="logo">
+    <nav>
+        <a href="index.html" class="active">Main Course</a>
+        <a href="drinks.html">Drinks</a>
+        <a href="dessert.html">Dessert</a>
+    </nav>
+</header>
+
+<div class="layout-container">
+    <main class="content-wrapper">
+        <h2 class="section-title">Main Course</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Peri Favorite A</h3>
+                    <p class="price">₱300.00</p>
+                    <p class="desc">Quarter Peri-Peri Charcoal Chicken with Java Rice and Regular Side.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('item1', -1)">-</button>
+                            <input type="number" id="item1" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('item1', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Peri Favorite A', 300, 'item1')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="BBQ1.webp" alt="Peri Favorite A"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Peri Favorite B</h3>
+                    <p class="price">₱330.00</p>
+                    <p class="desc">Quarter Peri-Peri Charcoal Chicken with Java Rice and 2 Regular Sides.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('item2', -1)">-</button>
+                            <input type="number" id="item2" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('item2', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Peri Favorite B', 330, 'item2')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="BBQ2.webp" alt="Peri Favorite B"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Flavor Adventure Box - Chicken & Rice</h3>
+                    <p class="price">₱899.00</p>
+                    <p class="desc">Whole Peri-Peri Charcoal Chicken with choice of flavor and rice.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('item3', -1)">-</button>
+                            <input type="number" id="item3" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('item3', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Flavor Adv. Box (Rice)', 899, 'item3')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="F1.webp" alt="Flavor Adventure Box"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Flavor Adventure Box - Whole Chicken Only</h3>
+                    <p class="price">₱799.00</p>
+                    <p class="desc">Whole Peri-Peri Charcoal Chicken (Classic Lemon Garlic, Spicy Picante, or Sweet BBQ).</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('item4', -1)">-</button>
+                            <input type="number" id="item4" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('item4', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Flavor Adv. Box (Chicken)', 799, 'item4')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="F2.webp" alt="Whole Chicken Box"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Flavor Adventure Box - Family Feast</h3>
+                    <p class="price">₱1,299.00</p>
+                    <p class="desc">Whole Chicken, Large Rice, 3 Regular Sides and 1.5L Drink.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('item5', -1)">-</button>
+                            <input type="number" id="item5" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('item5', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Family Feast', 1299, 'item5')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="F3.webp" alt="Family Feast Box"></div>
+            </div>
+            
+        </div>
+    </main>
+
+    <aside class="cart-sidebar">
+        <h2>Your Order</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <div class="input-group">
+                <label>Senior Age (60+):</label>
+                <input type="number" id="age" placeholder="0">
+            </div>
+            <div class="summary-line">
+                <span>Total:</span>
+                <span>₱<span id="total">0.00</span></span>
+            </div>
+            <div class="summary-line discount">
+                <span>Discount:</span>
+                <span>-₱<span id="discount">0.00</span></span>
+            </div>
+            <hr>
+            <div class="summary-line final">
+                <span>Payable:</span>
+                <span class="final-amount">₱<span id="final">0.00</span></span>
+            </div>
+            <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

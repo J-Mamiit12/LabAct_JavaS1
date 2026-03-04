@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Peri-Peri | Drinks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="main-header">
+    <img src="peri-logo.webp" alt="Peri-Peri Logo" class="logo">
+    <nav>
+        <a href="maincourse.html">Main Course</a>
+        <a href="drinks.html" class="active">Drinks</a>
+        <a href="dessert.html">Dessert</a>
+    </nav>
+</header>
+
+<div class="layout-container">
+    <main class="content-wrapper">
+        <h2 class="section-title">Drinks</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>1L House Blend Iced Tea Carafe</h3>
+                    <p class="price">₱240.00</p>
+                    <p class="desc">1L House Blend Iced Tea.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('drink1', -1)">-</button>
+                            <input type="number" id="drink1" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('drink1', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('1L Iced Tea Carafe', 240, 'drink1')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="ICE-TEA.webp" alt="Iced Tea"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>1L Lime-ade Carafe</h3>
+                    <p class="price">₱240.00</p>
+                    <p class="desc">Lime-ade bottle.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('drink2', -1)">-</button>
+                            <input type="number" id="drink2" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('drink2', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('1L Lime-ade Carafe', 240, 'drink2')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="LIME-AID.webp" alt="Limeade"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Bottled Water</h3>
+                    <p class="price">₱70.00</p>
+                    <p class="desc">100% of profits go to building public school classrooms.</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('drink3', -1)">-</button>
+                            <input type="number" id="drink3" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('drink3', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Bottled Water', 70, 'drink3')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="WATER.webp" alt="Water"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Coke 1.5 Liter</h3>
+                    <p class="price">₱150.00</p>
+                    <p class="desc">Coke X.L</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('drink4', -1)">-</button>
+                            <input type="number" id="drink4" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('drink4', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Coke 1.5L', 150, 'drink4')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="COKE-1.webp" alt="Coke"></div>
+            </div>
+
+            <div class="menu-card">
+                <div class="card-info">
+                    <h3>Coke Zero 1.5L</h3>
+                    <p class="price">₱150.00</p>
+                    <p class="desc">Coke X.L</p>
+                    <div class="qty-control">
+                        <label>Qty:</label>
+                        <div class="qty-wrapper">
+                            <button type="button" class="qty-btn" onclick="changeQty('drink5', -1)">-</button>
+                            <input type="number" id="drink5" min="0" value="0" readonly>
+                            <button type="button" class="qty-btn" onclick="changeQty('drink5', 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Coke Zero 1.5L', 150, 'drink5')">Add to Cart</button>
+                </div>
+                <div class="card-image-box"><img src="COKE-ZERO-1.webp" alt="Coke Zero"></div>
+            </div>
+            
+        </div>
+    </main>
+
+    <aside class="cart-sidebar">
+        <h2>Your Order</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <div class="input-group">
+                <label>Senior Age (60+):</label>
+                <input type="number" id="age" placeholder="0">
+            </div>
+            <div class="summary-line">
+                <span>Total:</span>
+                <span>₱<span id="total">0.00</span></span>
+            </div>
+            <div class="summary-line discount">
+                <span>Discount:</span>
+                <span>-₱<span id="discount">0.00</span></span>
+            </div>
+            <hr>
+            <div class="summary-line final">
+                <span>Payable:</span>
+                <span class="final-amount">₱<span id="final">0.00</span></span>
+            </div>
+            <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </aside>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
